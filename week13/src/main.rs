@@ -58,6 +58,15 @@ pub fn divide(a: f64, b: f64) -> Result<f64, String> {
     }
 }
 
+/// Error type for parse_positive_number.
+#[derive(Debug, PartialEq)]
+pub enum ParseError {
+    /// The input string could not be parsed as an integer.
+    NotANumber,
+    /// The parsed number is zero or negative.
+    NotPositive,
+}
+
 impl fmt::Display for ParseError {
     fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
         match self {
